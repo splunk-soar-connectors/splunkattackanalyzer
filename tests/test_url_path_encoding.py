@@ -19,7 +19,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-
 requests_stub = types.ModuleType("requests")
 requests_stub.get = None
 module_spec = importlib.util.spec_from_file_location(
