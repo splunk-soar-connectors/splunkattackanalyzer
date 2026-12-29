@@ -74,7 +74,9 @@ def _normalize_app_url(app_url):
     app_netloc = hostname if port is None else f"{hostname}:{port}"
     api_hostname = f"api.{hostname[4:]}"
     api_netloc = api_hostname if port is None else f"{api_hostname}:{port}"
-    return urlunsplit(("https", app_netloc, "", "", "")), urlunsplit(("https", api_netloc, "", "", ""))
+    return urlunsplit(("https", app_netloc, "", "", "")), urlunsplit(
+        ("https", api_netloc, "", "", "")
+    )
 
 
 def parse_updated_at(value):
@@ -134,7 +136,9 @@ class AuthenticationException(Exception):
 
 class SplunkAttackAnalyzer:
     def __init__(self, config):
-        self._app_url, self._api_host = _normalize_app_url(config.get("app_url", "https://app.twinwave.io"))
+        self._app_url, self._api_host = _normalize_app_url(
+            config.get("app_url", "https://app.twinwave.io")
+        )
         self._host = f"{self._api_host}/{API_VERSION}"
 
         self._api_key = config["api_token"]
@@ -164,7 +168,14 @@ class SplunkAttackAnalyzer:
     def paginate_jobs(self, num_jobs, params, url, jobs_list):
         while num_jobs > 0:
             params["count"] = 100 if num_jobs > 100 else num_jobs
-            resp = requests.get(url, params=params, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+            resp = requests.get(
+                url,
+                params=params,
+                headers=self.get_header(),
+                verify=self._verify,
+                proxies=self._proxy,
+                timeout=REQUEST_TIMEOUT,
+            )
             resp.raise_for_status()
             job_json = resp.json()
             if not job_json:
@@ -189,7 +200,14 @@ class SplunkAttackAnalyzer:
             epoch_convert_time = (action_start_time - timedelta(hours=self._since)).timestamp()
         param = {"since": int(epoch_convert_time)}
         for _ in range(MAX_POLL_PAGES):
-            resp = requests.get(url, params=param, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+            resp = requests.get(
+                url,
+                params=param,
+                headers=self.get_header(),
+                verify=self._verify,
+                proxies=self._proxy,
+                timeout=REQUEST_TIMEOUT,
+            )
             resp.raise_for_status()
             resp_json = resp.json()
             jobs = resp_json.get("Jobs") or []
@@ -208,19 +226,37 @@ class SplunkAttackAnalyzer:
 
     def get_engines(self):
         url = f"{self._host}/engines"
-        resp = requests.get(url, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(
+            url,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return resp.json()
 
     def get_job(self, job_id):
         url = f"{self._host}/jobs/{_encode_path_segment(job_id)}"
-        resp = requests.get(url, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(
+            url,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return resp.json()
 
     def get_job_normalized_forensics(self, job_id):
         url = f"{self._host}/jobs/{_encode_path_segment(job_id)}/forensics"
-        resp = requests.get(url, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(
+            url,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return resp.json()
 
@@ -234,11 +270,20 @@ class SplunkAttackAnalyzer:
         if profile:
             req["profile"] = profile
 
-        resp = requests.post(url, json=req, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT)
+        resp = requests.post(
+            url,
+            json=req,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return resp.json()
 
-    def submit_file(self, file_name, file_obj, engine_list=[], priority=None, profile=None, parameters=None):
+    def submit_file(
+        self, file_name, file_obj, engine_list=[], priority=None, profile=None, parameters=None
+    ):
         url = f"{self._host}/jobs/files"
         payload = {}
         file_dict = {"filedata": file_obj}
@@ -249,20 +294,40 @@ class SplunkAttackAnalyzer:
         payload["parameters"] = json.dumps(self.format_parameters_for_submission(parameters))
 
         resp = requests.post(
-            url, data=payload, files=file_dict, headers=self.get_header(), verify=self._verify, proxies=self._proxy, timeout=REQUEST_TIMEOUT
+            url,
+            data=payload,
+            files=file_dict,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            timeout=REQUEST_TIMEOUT,
         )
         resp.raise_for_status()
         return resp.json()
 
     def download_job_pdf(self, job_id):
         url = f"{self._host}/jobs/{_encode_path_segment(job_id)}/pdfreport"
-        resp = requests.get(url, headers=self.get_header(), verify=self._verify, proxies=self._proxy, stream=True, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(
+            url,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            stream=True,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return _read_bounded_response(resp)
 
     def download_artifact(self, artifact_path):
         url = f"{self._host}/jobs/artifacts/{_encode_artifact_path(artifact_path)}"
-        resp = requests.get(url, headers=self.get_header(), verify=self._verify, proxies=self._proxy, stream=True, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(
+            url,
+            headers=self.get_header(),
+            verify=self._verify,
+            proxies=self._proxy,
+            stream=True,
+            timeout=REQUEST_TIMEOUT,
+        )
         resp.raise_for_status()
         return _read_bounded_response(resp)
 

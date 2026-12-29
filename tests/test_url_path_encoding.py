@@ -23,7 +23,8 @@ from unittest.mock import patch
 requests_stub = types.ModuleType("requests")
 requests_stub.get = None
 module_spec = importlib.util.spec_from_file_location(
-    "phsplunkattackanalyzer_under_test", Path(__file__).resolve().parents[1] / "phsplunkattackanalyzer.py"
+    "phsplunkattackanalyzer_under_test",
+    Path(__file__).resolve().parents[1] / "phsplunkattackanalyzer.py",
 )
 with patch.dict(sys.modules, {"requests": requests_stub}):
     phsplunkattackanalyzer = importlib.util.module_from_spec(module_spec)
@@ -57,7 +58,9 @@ class UrlPathEncodingTest(unittest.TestCase):
     def test_artifact_path_keeps_separators_and_encodes_segments(self):
         artifact_path = "2026-07-07/unitedairlines/job/screenshot #1.png"
 
-        with patch.object(phsplunkattackanalyzer.requests, "get", return_value=FakeResponse()) as get:
+        with patch.object(
+            phsplunkattackanalyzer.requests, "get", return_value=FakeResponse()
+        ) as get:
             self.client.download_artifact(artifact_path)
 
         self.assertEqual(
@@ -66,7 +69,15 @@ class UrlPathEncodingTest(unittest.TestCase):
         )
 
     def test_artifact_path_rejects_invalid_segments(self):
-        invalid_paths = (None, "", "/job/file.png", "job/file.png/", "job//file.png", "job/./file.png", "job/../file.png")
+        invalid_paths = (
+            None,
+            "",
+            "/job/file.png",
+            "job/file.png/",
+            "job//file.png",
+            "job/./file.png",
+            "job/../file.png",
+        )
 
         with patch.object(phsplunkattackanalyzer.requests, "get") as get:
             for artifact_path in invalid_paths:
@@ -85,7 +96,9 @@ class UrlPathEncodingTest(unittest.TestCase):
 
         for method_name, request_path in request_paths:
             with self.subTest(method_name=method_name):
-                with patch.object(phsplunkattackanalyzer.requests, "get", return_value=FakeResponse()) as get:
+                with patch.object(
+                    phsplunkattackanalyzer.requests, "get", return_value=FakeResponse()
+                ) as get:
                     getattr(self.client, method_name)(job_id)
 
                 self.assertEqual(get.call_args.args[0], f"https://api.example/v1{request_path}")

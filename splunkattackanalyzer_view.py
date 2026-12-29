@@ -47,12 +47,21 @@ def job_summary(provides, all_app_runs, context):
             for r in resources:
                 r["_children"] = [r2 for r2 in resources if r2["ParentID"] == r["ID"]]
 
-            root = next((resource for resource in resources if not resource.get("ParentID")), resources[0] if resources else None)
+            root = next(
+                (resource for resource in resources if not resource.get("ParentID")),
+                resources[0] if resources else None,
+            )
             ctx_result["ordered_resources"] = _tree_order_resources(root) if root else []
 
-            ctx_result["phished_brands"] = [label["Value"] for label in job["Labels"] if label["Type"] == "phished_brand"]
-            ctx_result["malware_families"] = [label["Value"] for label in job["Labels"] if label["Type"] == "malware_family"]
-            ctx_result["phishkit_families"] = [label["Value"] for label in job["Labels"] if label["Type"] == "phishkit_family"]
+            ctx_result["phished_brands"] = [
+                label["Value"] for label in job["Labels"] if label["Type"] == "phished_brand"
+            ]
+            ctx_result["malware_families"] = [
+                label["Value"] for label in job["Labels"] if label["Type"] == "malware_family"
+            ]
+            ctx_result["phishkit_families"] = [
+                label["Value"] for label in job["Labels"] if label["Type"] == "phishkit_family"
+            ]
 
             results.append(ctx_result)
 

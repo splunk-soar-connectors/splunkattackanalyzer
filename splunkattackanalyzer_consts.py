@@ -13,13 +13,23 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
-SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE = "Please provide a valid integer value in the '{0}' parameter"
-SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE = "Please provide a valid value of 'user agent' parameter from {0}"
-SPLUNK_ATTACK_ANALYZER_VALIDATE_NON_NEGATIVE_INTEGER_MESSAGE = "Please provide a valid non-negative integer value in the '{0}' parameter"
-SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE = "Please provide a valid value of 'Internet Region' parameter from {0}"
+SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE = (
+    "Please provide a valid integer value in the '{0}' parameter"
+)
+SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE = (
+    "Please provide a valid value of 'user agent' parameter from {0}"
+)
+SPLUNK_ATTACK_ANALYZER_VALIDATE_NON_NEGATIVE_INTEGER_MESSAGE = (
+    "Please provide a valid non-negative integer value in the '{0}' parameter"
+)
+SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE = (
+    "Please provide a valid value of 'Internet Region' parameter from {0}"
+)
 SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE = "Unable to {0}. The job is still in in-progress state"
 SPLUNK_ATTACK_ANALYZER_JOB_NOT_COMPLETE = "The job is in state '{0}' and has not completed analysis"
-SPLUNK_ATTACK_ANALYZER_TIMEOUT_ERROR = "Timed out while waiting for job to be completed. Please retry the action again after sometime"
+SPLUNK_ATTACK_ANALYZER_TIMEOUT_ERROR = (
+    "Timed out while waiting for job to be completed. Please retry the action again after sometime"
+)
 JOB_POLL_INTERVAL = 30
 SPLUNK_ATTACK_ANALYZER_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. \
     Please check the asset configuration and|or the action parameters."
@@ -93,4 +103,10 @@ SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES = [
     "Pixel 5",
 ]
 
-SPLUNK_ATTACK_ANALYZER_SYSTEM_TAGS = ["password_not_cracked", "file_too_large", "terminal_captcha", "terminal_login", "phishing_simulation"]
+SPLUNK_ATTACK_ANALYZER_SYSTEM_TAGS = [
+    "password_not_cracked",
+    "file_too_large",
+    "terminal_captcha",
+    "terminal_login",
+    "phishing_simulation",
+]
