@@ -34,7 +34,7 @@ from phsplunkattackanalyzer import (
     parse_updated_at,
     updated_at_sort_key,
 )
-from splunkattackanalyzer_consts import *
+import splunkattackanalyzer_consts as consts
 
 
 class RetVal(tuple):
@@ -124,11 +124,11 @@ def _make_resource_tree(resources):
 
 def _validate_internet_region_options(action_result, wa_exit_region):
     # This function makes sure that - 'internet region' is selected from the dropdown menu only
-    if wa_exit_region not in list(SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys()):
+    if wa_exit_region not in list(consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys()):
         return action_result.set_status(
             phantom.APP_ERROR,
-            SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
-                list(SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
+            consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
+                list(consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
             ),
         )
     return phantom.APP_SUCCESS
@@ -136,11 +136,11 @@ def _validate_internet_region_options(action_result, wa_exit_region):
 
 def _validate_user_agent_options(action_result, user_agent):
     # This function makes sure that - user-agent is selected from the dropdown menu only
-    if user_agent not in SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES:
+    if user_agent not in consts.SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES:
         return action_result.set_status(
             phantom.APP_ERROR,
-            SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
-                SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
+            consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
+                consts.SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
             ),
         )
     return phantom.APP_SUCCESS
@@ -158,19 +158,21 @@ def _validate_integer(action_result, parameter, key):
         try:
             if not float(parameter).is_integer():
                 return action_result.set_status(
-                    phantom.APP_ERROR, SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE.format(key)
+                    phantom.APP_ERROR,
+                    consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE.format(key),
                 ), None
 
             parameter = int(parameter)
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE.format(key)
+                phantom.APP_ERROR,
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_INTEGER_MESSAGE.format(key),
             ), None
 
         if parameter < 0:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                SPLUNK_ATTACK_ANALYZER_VALIDATE_NON_NEGATIVE_INTEGER_MESSAGE.format(key),
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_NON_NEGATIVE_INTEGER_MESSAGE.format(key),
             ), None
 
     return phantom.APP_SUCCESS, parameter
@@ -229,8 +231,8 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         :return: error message
         """
 
-        error_code = SPLUNK_ATTACK_ANALYZER_ERROR_CODE_UNAVAILABLE
-        error_message = SPLUNK_ATTACK_ANALYZER_ERROR_MESSAGE_UNAVAILABLE
+        error_code = consts.SPLUNK_ATTACK_ANALYZER_ERROR_CODE_UNAVAILABLE
+        error_message = consts.SPLUNK_ATTACK_ANALYZER_ERROR_MESSAGE_UNAVAILABLE
 
         try:
             if e.args:
@@ -299,7 +301,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         if job_summary["State"] == "inprogress":
             return action_result.set_status(
                 phantom.APP_ERROR,
-                SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("find job forensics"),
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("find job forensics"),
             )
 
         try:
@@ -335,7 +337,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         if job_summary["State"] == "inprogress":
             return action_result.set_status(
                 phantom.APP_ERROR,
-                SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("find job forensics"),
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("find job forensics"),
             )
 
         try:
@@ -393,12 +395,12 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                 ret_val = _validate_internet_region_options(action_result, internet_region)
                 if phantom.is_fail(ret_val):
                     self.save_progress(
-                        SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
-                            list(SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
+                        consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
+                            list(consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
                         )
                     )
                     return action_result.get_status()
-            wa_exit_region = SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.get(internet_region)
+            wa_exit_region = consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.get(internet_region)
 
             saa_parameters = {}
 
@@ -423,8 +425,8 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                     ret_val = _validate_user_agent_options(action_result, user_agent)
                     if phantom.is_fail(ret_val):
                         self.save_progress(
-                            SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
-                                SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
+                            consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
+                                consts.SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
                             )
                         )
                         return action_result.get_status()
@@ -469,12 +471,12 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                 ret_val = _validate_internet_region_options(action_result, internet_region)
                 if phantom.is_fail(ret_val):
                     self.save_progress(
-                        SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
-                            list(SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
+                        consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_EXIT_REGION_MESSAGE.format(
+                            list(consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.keys())
                         )
                     )
                     return action_result.get_status()
-            wa_exit_region = SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.get(internet_region)
+            wa_exit_region = consts.SPLUNK_ATTACK_ANALYZER_EXIT_REGIONS.get(internet_region)
 
             saa_parameters = {}
 
@@ -499,8 +501,8 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                     ret_val = _validate_user_agent_options(action_result, user_agent)
                     if phantom.is_fail(ret_val):
                         self.save_progress(
-                            SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
-                                SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
+                            consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_USER_AGENT_MESSAGE.format(
+                                consts.SPLUNK_ATTACK_ANALYZER_ACCEPTED_USER_AGENT_VALUES
                             )
                         )
                         return action_result.get_status()
@@ -664,7 +666,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                     return job_summary, action_result.set_status(phantom.APP_SUCCESS)
                 elif timeout_in_minutes and time.time() < start_time + timeout_in_minutes * 60:
                     self.send_progress(f"Waiting for job {job_id} to complete")
-                    time.sleep(JOB_POLL_INTERVAL)
+                    time.sleep(consts.JOB_POLL_INTERVAL)
                     continue
                 elif (
                     accept_incomplete
@@ -675,11 +677,13 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                 elif not timeout_in_minutes:
                     return None, action_result.set_status(
                         phantom.APP_ERROR,
-                        SPLUNK_ATTACK_ANALYZER_JOB_NOT_COMPLETE.format(job_state or "unknown"),
+                        consts.SPLUNK_ATTACK_ANALYZER_JOB_NOT_COMPLETE.format(
+                            job_state or "unknown"
+                        ),
                     )
                 else:
                     return None, action_result.set_status(
-                        phantom.APP_ERROR, SPLUNK_ATTACK_ANALYZER_TIMEOUT_ERROR
+                        phantom.APP_ERROR, consts.SPLUNK_ATTACK_ANALYZER_TIMEOUT_ERROR
                     )
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
@@ -740,7 +744,8 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
 
         if job_summary["State"] == "inprogress":
             return action_result.set_status(
-                phantom.APP_ERROR, SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("download pdf")
+                phantom.APP_ERROR,
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("download pdf"),
             )
 
         try:
@@ -782,7 +787,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         if job_summary["State"] == "inprogress":
             return action_result.set_status(
                 phantom.APP_ERROR,
-                SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("download screenshots"),
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("download screenshots"),
             )
 
         try:
@@ -835,7 +840,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         if job_summary["State"] == "inprogress":
             return action_result.set_status(
                 phantom.APP_ERROR,
-                SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("get system tags"),
+                consts.SPLUNK_ATTACK_ANALYZER_VALIDATE_JOB_STATE.format("get system tags"),
             )
 
         system_tags = []
@@ -848,7 +853,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
             "job_id": job_id,
             "total_system_tags": len(system_tags),
             "requires_manual_review": any(
-                tag in system_tags for tag in SPLUNK_ATTACK_ANALYZER_SYSTEM_TAGS
+                tag in system_tags for tag in consts.SPLUNK_ATTACK_ANALYZER_SYSTEM_TAGS
             ),
         }
         action_result.update_summary(summary)
