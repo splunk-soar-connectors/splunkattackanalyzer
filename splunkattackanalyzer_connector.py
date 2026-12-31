@@ -28,13 +28,13 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 from phantom.vault import Vault
 
+import splunkattackanalyzer_consts as consts
 from phsplunkattackanalyzer import (
     SplunkAttackAnalyzer,
     normalize_updated_at,
     parse_updated_at,
     updated_at_sort_key,
 )
-import splunkattackanalyzer_consts as consts
 
 
 class RetVal(tuple):
