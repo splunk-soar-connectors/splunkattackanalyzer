@@ -62,9 +62,8 @@ class UrlPathEncodingTest(unittest.TestCase):
         ) as get:
             self.client.download_artifact(artifact_path)
 
-        self.assertEqual(
-            get.call_args.args[0],
-            "https://api.example/v1/jobs/artifacts/2026-07-07/unitedairlines/job/screenshot%20%231%2Epng",
+        assert (get.call_args.args[0]) == (
+            "https://api.example/v1/jobs/artifacts/2026-07-07/unitedairlines/job/screenshot%20%231%2Epng"
         )
 
     def test_artifact_path_rejects_invalid_segments(self):
