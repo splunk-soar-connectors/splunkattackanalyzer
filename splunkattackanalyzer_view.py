@@ -1,4 +1,4 @@
-# File: splunkattackanalyzer_view.py
+# This source file is splunkattackanalyzer_view.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
