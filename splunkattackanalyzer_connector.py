@@ -188,7 +188,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
         # Load the state in initialize, use it to store data that needs to be accessed across actions
         try:
             self._state = self.load_state()
-        except:
+        except BaseException:
             self.debug_print("State file is corrupted, resetting the file")
         if not isinstance(self._state, dict):
             self.debug_print("State file is corrupted, resetting the file")
@@ -241,7 +241,7 @@ class SplunkAttackAnalyzerConnector(BaseConnector):
                     error_message = str(e)
                 elif len(e.args) == 1:
                     error_message = e.args[0]
-        except:
+        except BaseException:
             pass
 
         return f"Error Code: {error_code}. Error Message: {error_message}"
