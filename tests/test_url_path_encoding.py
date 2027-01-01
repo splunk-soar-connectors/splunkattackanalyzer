@@ -99,7 +99,7 @@ class UrlPathEncodingTest(unittest.TestCase):
                 ) as get:
                     getattr(self.client, method_name)(job_id)
 
-                self.assertEqual(get.call_args.args[0], f"https://api.example/v1{request_path}")
+                assert get.call_args.args[0] == f"https://api.example/v1{request_path}"
 
 
 if __name__ == "__main__":
